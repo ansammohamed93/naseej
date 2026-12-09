@@ -178,7 +178,7 @@ export default function LookBoard({ initial = [] }) {
           </div>
           <div className="look__stat look__stat--harmony">
             <span>{l.harmonyLabel}</span>
-            <strong>{picks.length < 2 ? "—" : <>{levelLabel} <b dir="ltr">{harmony.score}</b></>}</strong>
+            <strong>{picks.length < 2 ? l.harmonyPending : <>{levelLabel} <b dir="ltr">{harmony.score}</b></>}</strong>
             <span className="look__meter" aria-hidden="true"><i style={{ width: harmony.score + "%" }} /></span>
             <small>{l.harmonyHint}</small>
           </div>

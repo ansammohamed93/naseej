@@ -36,7 +36,7 @@ export const content = {
     "secondaryCta": "Build a full look",
     "imageAlt": "A rack of garments from the Naseej collection",
     "cardTitle": "Piece of the week",
-    "cardText": "Linen shirt — 6 left",
+    "cardText": "Linen shirt, 6 left",
     "ratingLabel": "Rated by 312 customers",
     "stats": [
       {
@@ -150,6 +150,7 @@ export const content = {
     "piecesLabel": "Pieces chosen",
     "piecesValue": "{count} of 4",
     "harmonyLabel": "Colour harmony",
+    "harmonyPending": "Not yet",
     "harmonyHint": "Worked out from the colours of the pieces you picked",
     "harmonyLevels": {
       "high": "Very harmonious",

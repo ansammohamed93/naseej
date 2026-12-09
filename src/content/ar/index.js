@@ -36,7 +36,7 @@ export const content = {
     "secondaryCta": "ابني لوك كامل",
     "imageAlt": "لوحة قطع ملابس من مجموعة نسيج",
     "cardTitle": "قطعة الأسبوع",
-    "cardText": "قميص الكتان — آخر 6 قطع",
+    "cardText": "قميص الكتان، آخر 6 قطع",
     "ratingLabel": "تقييم 312 عميلة",
     "stats": [
       {
@@ -150,6 +150,7 @@ export const content = {
     "piecesLabel": "القطع المختارة",
     "piecesValue": "{count} من 4",
     "harmonyLabel": "تناسق الألوان",
+    "harmonyPending": "لسه",
     "harmonyHint": "محسوب من درجات ألوان القطع المختارة",
     "harmonyLevels": {
       "high": "متناسق جداً",
