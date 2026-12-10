@@ -286,7 +286,7 @@ export const content = {
     "contactTitle": "Contact",
     "hoursTitle": "Shop hours",
     "rights": "All rights reserved",
-    "credit": "Designed and developed by {name}"
+    "credit": "تصميم وتطوير: {name}"
   },
   "contact": {
     "hours": [
