@@ -7,7 +7,7 @@ export const content = {
     "brand": "Naseej",
     "brandEn": "Naseej",
     "suffix": "Clothing store",
-    "city": "Alexandria, Alexandria",
+    "city": "Alexandria, Egypt",
     "skip": "Skip to content",
     "menu": "Menu",
     "close": "Close",
@@ -37,21 +37,7 @@ export const content = {
     "imageAlt": "A rack of garments from the Naseej collection",
     "cardTitle": "Piece of the week",
     "cardText": "Linen shirt, 6 left",
-    "ratingLabel": "Rated by 312 customers",
-    "stats": [
-      {
-        "value": "48",
-        "label": "pieces this season"
-      },
-      {
-        "value": "2-4",
-        "label": "day delivery"
-      },
-      {
-        "value": "14",
-        "label": "day exchange"
-      }
-    ]
+    "ratingLabel": "Rated by 312 customers"
   },
   "categories": {
     "eyebrow": "Shop by category",
@@ -210,24 +196,6 @@ export const content = {
         "icon": "refresh",
         "title": "14-day exchange",
         "text": "Wrong size? We exchange it free within 14 days."
-      }
-    ],
-    "stats": [
-      {
-        "value": "2019",
-        "label": "founded"
-      },
-      {
-        "value": "14",
-        "label": "tailors in the workshop"
-      },
-      {
-        "value": "9,400",
-        "label": "customers"
-      },
-      {
-        "value": "4.8",
-        "label": "customer rating"
       }
     ],
     "fabricsTitle": "Fabrics of the season",

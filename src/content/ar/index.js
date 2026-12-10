@@ -37,21 +37,7 @@ export const content = {
     "imageAlt": "لوحة قطع ملابس من مجموعة نسيج",
     "cardTitle": "قطعة الأسبوع",
     "cardText": "قميص الكتان، آخر 6 قطع",
-    "ratingLabel": "تقييم 312 عميلة",
-    "stats": [
-      {
-        "value": "48",
-        "label": "قطعة في المجموعة"
-      },
-      {
-        "value": "2-4",
-        "label": "أيام توصيل"
-      },
-      {
-        "value": "14",
-        "label": "يوم استبدال"
-      }
-    ]
+    "ratingLabel": "تقييم 312 عميلة"
   },
   "categories": {
     "eyebrow": "تسوّقي بالتصنيف",
@@ -210,24 +196,6 @@ export const content = {
         "icon": "refresh",
         "title": "استبدال 14 يوم",
         "text": "المقاس مش مظبوط؟ بنستبدله مجاناً خلال 14 يوم."
-      }
-    ],
-    "stats": [
-      {
-        "value": "2019",
-        "label": "سنة التأسيس"
-      },
-      {
-        "value": "14",
-        "label": "خياط في الورشة"
-      },
-      {
-        "value": "9,400",
-        "label": "عميلة"
-      },
-      {
-        "value": "4.8",
-        "label": "تقييم العملاء"
       }
     ],
     "fabricsTitle": "أقمشة الموسم",

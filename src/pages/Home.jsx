@@ -35,14 +35,6 @@ export default function Home() {
               <Link className="btn btn--primary" to="/shop">{c.hero.primaryCta}</Link>
               <Link className="btn btn--ghost" to="/look">{c.hero.secondaryCta}</Link>
             </div>
-            <div className="hero__stats">
-              {c.hero.stats.map((s) => (
-                <div className="hero__stat" key={s.label}>
-                  <strong dir="ltr">{s.value}</strong>
-                  <span>{s.label}</span>
-                </div>
-              ))}
-            </div>
           </Reveal>
 
           <Reveal delay={120}>
