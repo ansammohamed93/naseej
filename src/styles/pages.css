@@ -69,7 +69,7 @@
 .lookcard__arts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .lookcard__arts span { aspect-ratio: 1; border-radius: var(--radius-xs); background: var(--surface-2); display: grid; place-items: center; }
 .lookcard h2 { font-family: var(--font-display); font-size: 1.05rem; margin: 0; }
-.lookcard ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: var(--text-soft); }
+.lookcard ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: var(--text-soft); flex: 1 1 auto; }
 .lookcard__total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--border); padding-top: 12px; font-size: 0.9rem; }
 .lookcard__total strong { font-family: var(--font-display); font-size: 1.1rem; }
 .lookcard .btn { justify-content: center; }
