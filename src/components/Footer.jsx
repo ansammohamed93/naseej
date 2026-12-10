@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
 import { site } from "../content/site.js";
-import DemoNotice from "./DemoNotice.jsx";
 import "../styles/footer.css";
 
 export default function Footer() {
@@ -55,7 +54,6 @@ export default function Footer() {
           <span>{f.credit.replace("{name}", site.name)}</span>
         </div>
       </div>
-      <DemoNotice />
     </footer>
   );
 }

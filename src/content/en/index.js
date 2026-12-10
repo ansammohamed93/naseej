@@ -297,6 +297,5 @@ export const content = {
         "time": "2:00 pm - 10:00 pm"
       }
     ]
-  },
-  "demo": "This is a demo built to show the design. The pieces, prices and reviews come from the original demo build, and any order here does not reach a real shop."
+  }
 };
