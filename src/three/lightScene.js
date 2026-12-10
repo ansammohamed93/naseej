@@ -132,7 +132,7 @@ export function createLightScene(canvas, site) {
     composer.setPixelRatio(dpr);
     composer.setSize(width, height);
     narrow = width <= 570;
-    camera.fov = narrow ? 50 : 38;
+    camera.fov = narrow ? 58 : 38;
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     bloom.resolution.set(width * 0.5, height * 0.5);
