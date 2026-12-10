@@ -19,14 +19,6 @@ export default function Story() {
         <Reveal>
           <div className="story__text">
             <p>{s.text}</p>
-            <div className="stats">
-              {s.stats.map((st) => (
-                <div key={st.label}>
-                  <strong dir="ltr">{st.value}</strong>
-                  <span>{st.label}</span>
-                </div>
-              ))}
-            </div>
           </div>
         </Reveal>
         <Reveal delay={120}>
