@@ -100,8 +100,8 @@
 @media (min-width: 900px) { .visit { grid-template-columns: 1.1fr 0.9fr; align-items: start; } }
 .visit__card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px; }
 .visit__card h2 { font-family: var(--font-display); font-size: 1.05rem; margin: 0 0 10px; }
-.visit__card p, .visit__card a { color: var(--text-soft); margin: 0; line-height: 1.8; font-size: 0.9rem; }
-.visit__card a { color: var(--text); }
+.visit__card p, .visit__card a:not(.btn) { color: var(--text-soft); margin: 0; line-height: 1.8; font-size: 0.9rem; }
+.visit__card a:not(.btn) { color: var(--text); }
 .visit__row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 0.88rem; }
 .visit__row:last-child { border-bottom: 0; }
 .visit__row strong { font-weight: 600; }
