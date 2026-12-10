@@ -16,6 +16,8 @@ export const content = {
     "themeToLight": "Light mode",
     "currency": "EGP",
     "bag": "Bag",
+    "call": "Call us",
+    "email": "Email",
     "whatsapp": "WhatsApp",
     "bagOpen": "Open shopping bag"
   },

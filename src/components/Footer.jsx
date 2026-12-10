@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Icon from "./Icons.jsx";
 import { useLang } from "../hooks/useLang.jsx";
 import { site } from "../content/site.js";
 import "../styles/footer.css";
@@ -31,9 +32,18 @@ export default function Footer() {
             <h3>{f.contactTitle}</h3>
             <ul>
               <li><span>{site.address}</span></li>
-              <li><a href={site.phoneHref} dir="ltr">{site.phone}</a></li>
-              <li><a href={"mailto:" + site.email}>{site.email}</a></li>
             </ul>
+            <div className="footer__icons">
+              <a className="footer__icon" href={site.phoneHref} aria-label={t.common.call}>
+                <Icon name="phone" size={17} />
+              </a>
+              <a className="footer__icon" href={"https://wa.me/" + site.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={t.common.whatsapp}>
+                <Icon name="chat" size={17} />
+              </a>
+              <a className="footer__icon" href={"mailto:" + site.email} aria-label={t.common.email}>
+                <Icon name="mail" size={17} />
+              </a>
+            </div>
           </div>
 
           <div className="footer__col">

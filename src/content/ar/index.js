@@ -16,6 +16,8 @@ export const content = {
     "themeToLight": "الوضع النهاري",
     "currency": "ج.م",
     "bag": "السلة",
+    "call": "اتصل بنا",
+    "email": "إيميل",
     "whatsapp": "واتساب",
     "bagOpen": "افتحي سلة التسوق"
   },

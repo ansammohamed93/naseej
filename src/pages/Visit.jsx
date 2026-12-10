@@ -1,5 +1,6 @@
 import { useLang } from "../hooks/useLang.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
+import Icon from "../components/Icons.jsx";
 import { site } from "../content/site.js";
 import Reveal from "../components/Reveal.jsx";
 import "../styles/pages.css";
@@ -43,9 +44,17 @@ export default function Visit() {
         <Reveal delay={60}>
           <div className="visit__card">
             <h2>{v.phoneTitle}</h2>
-            <p><a href={site.phoneHref} dir="ltr">{site.phone}</a></p>
-            <h2 style={{ marginTop: 18 }}>{v.emailTitle}</h2>
-            <p><a href={"mailto:" + site.email}>{site.email}</a></p>
+            <div className="visit__icons">
+              <a className="visit__icon" href={site.phoneHref} aria-label={t.common.call}>
+                <Icon name="phone" size={18} />
+              </a>
+              <a className="visit__icon" href={"https://wa.me/" + site.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={t.common.whatsapp}>
+                <Icon name="chat" size={18} />
+              </a>
+              <a className="visit__icon" href={"mailto:" + site.email} aria-label={t.common.email}>
+                <Icon name="mail" size={18} />
+              </a>
+            </div>
           </div>
         </Reveal>
 
