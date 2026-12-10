@@ -4,12 +4,15 @@ import { useBag } from "../hooks/useBag.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
 import { products } from "../content/products.js";
 import { money } from "../lib/money.js";
+import PortfolioHero from "../components/PortfolioHero.jsx";
 import Reveal from "../components/Reveal.jsx";
 import Icon from "../components/Icons.jsx";
 import "../styles/home.css";
 import "../styles/pages.css";
 
 const CAT_ICON = { top: "tee", bottom: "trousers", outer: "blazer", shoes: "sneakers" };
+
+const loadSite = () => import("../sites/naseej.js");
 
 export default function Home() {
   const { t, isAr } = useLang();
@@ -22,36 +25,20 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
-        <div className="container hero__inner">
-          <Reveal>
-            <span className="hero__badge">{c.hero.badge}</span>
-            <h1 className="hero__title">
-              {c.hero.title}
-              <span className="hero__accent">{c.hero.titleAccent}</span>
-            </h1>
-            <p className="hero__text">{c.hero.text}</p>
-            <div className="hero__actions">
-              <Link className="btn btn--primary" to="/shop">{c.hero.primaryCta}</Link>
-              <Link className="btn btn--ghost" to="/look">{c.hero.secondaryCta}</Link>
-            </div>
-          </Reveal>
-
-          <Reveal delay={120}>
-            <div className="hero__card">
-              <div className="hero__swatches" aria-hidden="true">
-                {["#c9b79c", "#8d99a6", "#2b2b33", "#a4562f"].map((col) => (
-                  <i key={col} style={{ background: col }} />
-                ))}
-              </div>
-              <h2>{c.hero.cardTitle}</h2>
-              <p>{c.hero.cardText}</p>
-              <Link className="btn btn--primary btn--sm" to="/shop/shirt-linen">{c.categories.cta}</Link>
-              <span className="hero__rating">{c.hero.ratingLabel}</span>
-            </div>
-          </Reveal>
+      <PortfolioHero loadSite={loadSite}>
+        <p className="light-hero__kicker">{c.hero.badge}</p>
+        <h1>{c.hero.title}<em>{c.hero.titleAccent}</em></h1>
+        <p className="light-hero__line">{c.hero.text}</p>
+        <div className="light-hero__actions">
+          <Link className="btn btn--primary" to="/shop">{c.hero.primaryCta}</Link>
+          <Link className="btn btn--ghost" to="/look">{c.hero.secondaryCta}</Link>
         </div>
-      </section>
+        <div className="light-hero__original">
+          <p><strong>{c.hero.cardTitle}</strong> <span>{c.hero.cardText}</span></p>
+          <Link className="link-arrow" to="/shop/shirt-linen">{c.categories.cta}</Link>
+          <small>{c.hero.ratingLabel}</small>
+        </div>
+      </PortfolioHero>
 
       <section className="cats">
         <div className="container">
