@@ -153,3 +153,6 @@
 .sizes__title { font-size: clamp(1.5rem, 3vw, 2.4rem); }
 .sizes__body { color: var(--text-soft); max-width: 44ch; }
 .sizes__cta { font-size: .8rem; letter-spacing: .1em; border-block-end: 1px solid currentColor; padding-block-end: 3px; }
+
+/* parallax wrappers must fill their frame, or the photo floats inside it */
+.statement__fig .parallax, .fabric__fig .parallax, .lookbook__frame .parallax, .hero__panel .parallax { height: 100%; }
