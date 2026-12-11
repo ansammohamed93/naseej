@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--font-render-hinting=none']});
+const ctx=await b.createBrowserContext(); const p=await ctx.newPage();
+await p.setViewport({width:1440,height:1000});
+await p.goto('http://localhost:4181/naseej/shop/',{waitUntil:'networkidle0'}); await new Promise(r=>setTimeout(r,900));
+await p.screenshot({path:'/tmp/G-shop.png'});
+await p.goto('http://localhost:4181/naseej/',{waitUntil:'networkidle0'}); await new Promise(r=>setTimeout(r,700));
+await p.evaluate(()=>document.querySelector('.pieces').scrollIntoView({block:'start'})); await new Promise(r=>setTimeout(r,1200));
+await p.screenshot({path:'/tmp/G-pieces.png'});
+await b.close();
