@@ -4,7 +4,7 @@ import Parallax from "../motion/Parallax.jsx";
 import Words from "../motion/Words.jsx";
 
 const PANELS = [
-  { id: "a", src: img("hero-a.jpg"), shift: 90, delay: 0 },
+  { id: "a", src: img("detail-1.jpg"), shift: 90, delay: 0 },
   { id: "b", src: img("hero-b.jpg"), shift: 150, delay: .08 },
   { id: "c", src: img("fabric-2.jpg"), shift: 110, delay: .16 },
 ];

@@ -9,7 +9,7 @@ export default function Fabric() {
     <section className="fabric">
       <div className="container fabric__in">
         <figure className="fabric__fig">
-          <Parallax shift={80}><img src={img("detail-1.jpg")} alt="" /></Parallax>
+          <Parallax shift={80}><img src={img("detail-2.jpg")} alt="" /></Parallax>
         </figure>
         <div className="fabric__text">
           <p className="eyebrow">{t.fabric.eyebrow}</p>

@@ -1,18 +1,9 @@
 import { Link } from "react-router-dom";
+import { pieceName } from "../content/names.js";
 import { useLang } from "../hooks/useLang.jsx";
 import { pieces, img } from "../content/data.js";
 import Reveal from "../components/Reveal.jsx";
 
-const NAMES = {
-  "piece-1": ["Wall shirt", "قميص الحائط"],
-  "piece-2": ["Long coat", "بالطو طويل"],
-  "piece-3": ["Box tee", "تي شيرت واسع"],
-  "piece-4": ["Bias dress", "فستان مائل"],
-  "piece-5": ["Wide trouser", "بنطلون واسع"],
-  "piece-6": ["Wrap skirt", "جيبة لف"],
-  "piece-7": ["Field jacket", "جاكيت"],
-  "piece-8": ["Silk scarf", "وشاح حرير"],
-};
 
 export default function Pieces() {
   const { t, isAr } = useLang();
@@ -29,8 +20,8 @@ export default function Pieces() {
             <Link to={`/shop/${p.id}`} className="piece__link">
               <span className="piece__frame"><img src={img(p.img)} alt="" loading="lazy" /></span>
               <span className="piece__meta">
-                <span className="piece__name">{isAr ? NAMES[p.id][1] : NAMES[p.id][0]}</span>
-                <span className="piece__price">{p.price.toLocaleString(isAr ? "ar-EG" : "en-GB")} {t.pieces.price}</span>
+                <span className="piece__name">{pieceName(p.id, isAr)}</span>
+                <span className="piece__price">{p.price.toLocaleString("en-US")} {t.pieces.price}</span>
               </span>
             </Link>
           </Reveal>

@@ -20,7 +20,7 @@ export default function Shop() {
               <span className="piece__frame"><img src={img(p.img)} alt="" loading={i < 4 ? "eager" : "lazy"} /></span>
               <span className="piece__meta">
                 <span className="piece__name">{pieceName(p.id, isAr)}</span>
-                <span className="piece__price">{p.price.toLocaleString(isAr ? "ar-EG" : "en-GB")} {t.pieces.price}</span>
+                <span className="piece__price">{p.price.toLocaleString("en-US")} {t.pieces.price}</span>
               </span>
             </Link>
           </Reveal>

@@ -1,17 +1,8 @@
 import { useRef, useState } from "react";
+import { pieceName } from "../content/names.js";
 import { useLang } from "../hooks/useLang.jsx";
 import { pieces, img } from "../content/data.js";
 
-const NAMES = {
-  "piece-1": ["Wall shirt", "قميص الحائط"],
-  "piece-2": ["Long coat", "بالطو طويل"],
-  "piece-3": ["Box tee", "تي شيرت واسع"],
-  "piece-4": ["Bias dress", "فستان مائل"],
-  "piece-5": ["Wide trouser", "بنطلون واسع"],
-  "piece-6": ["Wrap skirt", "جيبة لف"],
-  "piece-7": ["Field jacket", "جاكيت"],
-  "piece-8": ["Silk scarf", "وشاح حرير"],
-};
 
 let seq = 0;
 
@@ -66,7 +57,7 @@ export default function LookBoard() {
         </div>
         <div className="board__sum">
           <span className="board__sumlabel">{t.board.total}</span>
-          <strong className="board__total">{total.toLocaleString(isAr ? "ar-EG" : "en-GB")}</strong>
+          <strong className="board__total">{total.toLocaleString("en-US")}</strong>
           <span className="board__sumlabel">{t.pieces.price}</span>
         </div>
       </header>
@@ -81,7 +72,7 @@ export default function LookBoard() {
               style={{ left: c.x, top: c.y, "--r": `${c.rot}deg` }}
               onPointerDown={(e) => onDown(e, c.key)}
               onDoubleClick={() => setCards((list) => list.filter((x) => x.key !== c.key))}
-              aria-label={`${isAr ? NAMES[c.id][1] : NAMES[c.id][0]} — ${t.board.clear}`}
+              aria-label={`${pieceName(c.id, isAr)} — ${t.board.clear}`}
             >
               <img src={img(`${c.id}.jpg`)} alt="" draggable="false" />
             </button>
@@ -95,7 +86,7 @@ export default function LookBoard() {
               <li key={p.id}>
                 <button className="board__pick" onClick={() => add(p)}>
                   <img src={img(p.img)} alt="" loading="lazy" />
-                  <span>{isAr ? NAMES[p.id][1] : NAMES[p.id][0]}</span>
+                  <span>{pieceName(p.id, isAr)}</span>
                 </button>
               </li>
             ))}
