@@ -1,32 +1,28 @@
-import { Link, NavLink, useLocation } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
 import { useTheme } from "../hooks/useTheme.jsx";
 import { useScrolled } from "../hooks/useScrolled.js";
-import "../styles/header.css";
 
 const ROUTES = [
-  ["home", "/"],
-  ["shop", "/shop"],
-  ["look", "/look"],
-  ["story", "/story"],
-  ["visit", "/visit"],
+  ["home", "/"], ["shop", "/shop"], ["lookbook", "/lookbook"],
+  ["story", "/atelier"], ["visit", "/visit"], ["sizes", "/sizes"],
 ];
 
 export default function Header() {
-  const { t, toggle, isAr } = useLang();
+  const { t, isAr, toggle } = useLang();
   const { isDark, toggle: toggleTheme } = useTheme();
-  const scrolled = useScrolled(10);
+  const scrolled = useScrolled(16);
   const [open, setOpen] = useState(false);
-  const headerRef = useRef(null);
+  const ref = useRef(null);
   const { pathname } = useLocation();
+  const overHero = pathname === "/" && !scrolled;
 
-  // القائمة بتقفل لوحدها: سكرول، تغيير صفحة، Escape، أو ضغط براها.
   useEffect(() => {
     if (!open) return;
     const close = () => setOpen(false);
     const onKey = (e) => { if (e.key === "Escape") close(); };
-    const onDown = (e) => { if (headerRef.current && !headerRef.current.contains(e.target)) close(); };
+    const onDown = (e) => { if (ref.current && !ref.current.contains(e.target)) close(); };
     window.addEventListener("scroll", close, { passive: true });
     window.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onDown);
@@ -37,67 +33,34 @@ export default function Header() {
     };
   }, [open]);
 
-  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header className={"header " + (scrolled ? "is-scrolled" : "")} ref={headerRef}>
-      <div className="container header__inner">
+    <header className={`header ${scrolled ? "is-solid" : ""} ${overHero ? "is-over" : ""}`.trim()} ref={ref}>
+      <div className="container header__in">
         <Link to="/" className="header__brand" onClick={() => setOpen(false)}>
-          <span className="header__mark" aria-hidden="true">ن</span>
-          <span>
-            <strong>{t.common.brand}</strong>
-            <small>{t.common.suffix}</small>
+          <span className="header__mark" aria-hidden="true" />
+          <span className="header__name">
+            <strong>{t.brand.name}</strong>
+            <small>{t.brand.small}</small>
           </span>
         </Link>
 
-        <nav className={"header__nav " + (open ? "is-open" : "")}>
+        <nav className={`header__nav ${open ? "is-open" : ""}`}>
           {ROUTES.map(([key, to]) => (
-            <NavLink
-              key={key}
-              to={to}
-              end={to === "/"}
-              className={({ isActive }) => "header__link " + (isActive ? "is-active" : "")}
-              onClick={() => setOpen(false)}
-            >
+            <NavLink key={key} to={to} end={to === "/"} className="header__link" onClick={() => setOpen(false)}>
               {t.nav[key]}
             </NavLink>
           ))}
-          <Link to="/shop" className="btn btn--primary header__nav-cta" onClick={() => setOpen(false)}>
-            {t.common.bag}
-          </Link>
         </nav>
 
         <div className="header__tools">
-          <button type="button" className="header__icon" onClick={toggle} aria-label={t.common.langLabel}>
-            <span className="header__lang-full">{t.common.langLabel}</span>
-            <span className="header__lang-short">{isAr ? "EN" : "ع"}</span>
+          <button className="tool tool--icon" onClick={toggleTheme} aria-label="Theme">
+            {isDark ? "☾" : "☀"}
           </button>
-          <button
-            type="button"
-            className="header__icon header__icon--round"
-            onClick={toggleTheme}
-            aria-label={isDark ? t.common.themeToLight : t.common.themeToDark}
-          >
-            {isDark ? (
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4.2" />
-                <path d="M12 3.2v1.6M12 19.2v1.6M3.2 12h1.6M19.2 12h1.6M5.8 5.8l1.1 1.1M17.1 17.1l1.1 1.1M18.2 5.8l-1.1 1.1M6.9 17.1l-1.1 1.1" />
-              </svg>
-            ) : (
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M20.6 14.4A8.6 8.6 0 1 1 9.6 3.4a7 7 0 0 0 11 11Z" />
-              </svg>
-            )}
-          </button>
-          <Link to="/shop" className="btn btn--primary btn--sm">{t.common.bag}</Link>
-          <button
-            type="button"
-            className="header__burger"
-            aria-expanded={open}
-            aria-label={t.common.menu}
-            onClick={() => setOpen((o) => !o)}
-          >
-            <span /> <span /> <span />
+          <button className="tool" onClick={toggle}>{isAr ? "English" : "عربي"}</button>
+          <button className={`header__burger ${open ? "is-open" : ""}`} onClick={() => setOpen((v) => !v)} aria-label="Menu" aria-expanded={open}>
+            <span /><span />
           </button>
         </div>
       </div>

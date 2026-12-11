@@ -1,0 +1,91 @@
+const en = {
+  meta: { title: "Naseej — textile atelier, Alexandria" },
+  nav: { home: "Atelier", shop: "Pieces", lookbook: "Lookbook", story: "Story", visit: "Visit", sizes: "Sizes" },
+  brand: { name: "Naseej", small: "Textile atelier" },
+  ticker: ["linen", "cotton", "wool crepe", "silk noil", "cut in alexandria", "made to be worn"],
+  hero: {
+    line: "Cloth first.",
+    sub: "Cut and finished in Alexandria, in runs of thirty.",
+    scroll: "Scroll",
+  },
+  statement: {
+    eyebrow: "The atelier",
+    line: "We buy the cloth before we draw the garment.",
+    body: "Four fabrics a season, woven for us, cut on the floor behind the shop.",
+  },
+  pieces: {
+    eyebrow: "Pieces",
+    title: "Eight this season",
+    all: "All pieces",
+    fabric: "Fabric",
+    price: "EGP",
+    detail: "See the piece",
+  },
+  board: {
+    eyebrow: "The board",
+    title: "Build a look",
+    body: "Tap a piece to lay it on the board. Drag it where you want it. The board keeps the running total.",
+    clear: "Clear",
+    total: "Total",
+    empty: "Nothing on the board yet.",
+    pieces: "The rail",
+  },
+  fabric: {
+    eyebrow: "Cloth",
+    title: "Four fabrics, woven to order",
+    rows: [
+      ["linen", "Belgian, 190gsm, washed twice before cutting"],
+      ["cotton", "Egyptian poplin, 120gsm, from a mill in Mahalla"],
+      ["wool", "Italian crepe, 260gsm, for the cold months"],
+      ["silk", "Noil, 90gsm, for scarves and linings"],
+    ],
+  },
+  atelier: {
+    eyebrow: "In the atelier",
+    title: "Four hands, one table",
+    steps: [
+      ["The table", "Cloth is laid, chalked and cut by hand."],
+      ["The machine", "Two industrial machines, one overlocker."],
+      ["The finish", "Every seam is pressed twice."],
+      ["The shop", "The front room holds what the back room makes."],
+    ],
+  },
+  lookbook: {
+    eyebrow: "Lookbook",
+    title: "Spring, on the corniche",
+    body: "Shot in one afternoon, on the rocks below the fort.",
+    cta: "See the lookbook",
+  },
+  store: {
+    eyebrow: "Visit",
+    title: "The front room",
+    address: "12 Sekket El Basha, Raml Station, Alexandria",
+    hours: "Tuesday to Saturday, 11 to 7",
+    cta: "Directions",
+  },
+  sizes: {
+    eyebrow: "Sizes",
+    title: "Cut for three frames",
+    body: "Every piece comes in S, M and L, with the shoulder and length given per size.",
+    cta: "The size guide",
+  },
+  join: {
+    line: "Two letters a season.",
+    body: "When the cloth arrives, and when the pieces are ready.",
+    placeholder: "Your email",
+    cta: "Join",
+    done: "You are on the list.",
+  },
+  footer: {
+    line: "Naseej, Alexandria",
+    note: "Textile atelier",
+  },
+  page: {
+    shop: { title: "Pieces", lede: "Eight this season, in runs of thirty." },
+    lookbook: { title: "Lookbook", lede: "Spring, on the corniche." },
+    story: { title: "Story", lede: "Cloth first, then the garment." },
+    visit: { title: "Visit", lede: "The front room, Raml Station." },
+    sizes: { title: "Sizes", lede: "Cut for three frames." },
+  },
+};
+export default en;

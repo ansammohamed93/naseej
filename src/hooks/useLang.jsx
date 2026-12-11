@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { content as ar } from "../content/ar/index.js";
-import { content as en } from "../content/en/index.js";
+import ar from "../content/ar.js";
+import en from "../content/en.js";
 
 const LangContext = createContext(null);
 const STORE_KEY = "naseej:lang";
@@ -10,14 +10,11 @@ export function LangProvider({ children }) {
     if (typeof window === "undefined") return "ar";
     return window.localStorage.getItem(STORE_KEY) || "ar";
   });
-
-  // A detail page sets its own title; null means the site's base title.
   const [pageTitle, setPageTitle] = useState(null);
 
   useEffect(() => {
-    const dir = lang === "ar" ? "rtl" : "ltr";
     document.documentElement.lang = lang;
-    document.documentElement.dir = dir;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = pageTitle || (lang === "ar" ? ar : en).meta.title;
     window.localStorage.setItem(STORE_KEY, lang);
   }, [lang, pageTitle]);

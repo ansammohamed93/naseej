@@ -1,23 +1,27 @@
-import { StrictMode } from "react";
+import React from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
 import { LangProvider } from "./hooks/useLang.jsx";
 import { ThemeProvider } from "./hooks/useTheme.jsx";
-import { BagProvider } from "./hooks/useBag.jsx";
+
 import "./styles/variables.css";
 import "./styles/base.css";
+import "./styles/motion.css";
+import "./styles/chrome.css";
+import "./styles/hero.css";
+import "./styles/sections.css";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+  <React.StrictMode>
+    <BrowserRouter basename={base}>
       <ThemeProvider>
         <LangProvider>
-          <BagProvider>
-            <App />
-          </BagProvider>
+          <App />
         </LangProvider>
       </ThemeProvider>
     </BrowserRouter>
-  </StrictMode>
+  </React.StrictMode>
 );
