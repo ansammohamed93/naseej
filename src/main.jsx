@@ -11,6 +11,7 @@ import "./styles/motion.css";
 import "./styles/chrome.css";
 import "./styles/hero.css";
 import "./styles/sections.css";
+import "./styles/pages.css";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
