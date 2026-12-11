@@ -21,7 +21,7 @@
 [lang="en"] .header__name strong { font-family: var(--font-display); font-weight: 500; font-size: 1.45rem; letter-spacing: .04em; text-transform: uppercase; }
 .header__name small { font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; opacity: .6; }
 
-.header__nav { display: flex; gap: clamp(12px, 2vw, 32px); }
+.header__nav { display: flex; flex: 1; justify-content: space-between; gap: clamp(10px, 1.6vw, 26px); padding-inline: clamp(12px, 2.6vw, 52px); }
 .header__link { font-size: .84rem; letter-spacing: .04em; opacity: .76; position: relative; padding-block: 4px; }
 .header__link::after { content: ""; position: absolute; inset-inline-start: 0; bottom: 0; width: 0; height: 1px; background: currentColor; transition: width .3s var(--ease); }
 .header__link:hover, .header__link.active { opacity: 1; }
